@@ -1,30 +1,31 @@
-WAVELENGTH - install it as an app on your Android phone
-======================================================
+WAVELENGTH - clean install
+==========================
 
-What's in this folder (6 files, no sub-folders needed)
-  index.html             the game (fonts are built in)
-  manifest.webmanifest   app name, icon and colours
-  sw.js                  makes it work offline
-  icon-192.png, icon-512.png, icon-maskable-512.png   app icons
+The 6 files to upload (no folders):
+  index.html
+  manifest.json
+  service-worker.js
+  wavelength-icon-192.png
+  wavelength-icon-512.png
+  wavelength-icon-maskable.png
+(This README doesn't need uploading.)
 
-STEP 1 - Put it online with GitHub Pages
-  1. Sign in at https://github.com
-  2. "+" (top right) > "New repository". Name it: wavelength - Public - Create.
-  3. Click "uploading an existing file", drag in all 6 files, then "Commit changes".
-  4. Settings > Pages > Branch: "main" and "/ (root)" > Save.
-  5. Check the Actions tab for the green tick, then wait about 10 more minutes.
-     Your address: https://YOUR-USERNAME.github.io/wavelength/
+1. ON THE PHONE: remove the old app
+   Long-press the Wavelength icon > Uninstall (or App info > Uninstall).
+   Do NOT clear the site's data in Chrome: all three games share the same address,
+   so it would erase the history in Imposter and One More too.
 
-STEP 2 - Install it on your phone
-  1. Open the address in Chrome on your phone.
-  2. Menu (three dots) > "Install app". Check the name says "Wavelength", then confirm.
-  3. It opens like an app, with the top bar and bottom bar matching the game's blue,
-     and it works without internet.
+2. ON GITHUB: empty the wavelength repository
+   Open each file > three dots (...) > Delete file > Commit changes.
+   Delete everything until the repository is empty.
 
-TO UPDATE LATER
-  Upload the new index.html and sw.js to the same repository and commit.
-  Open the app once with internet, then close and reopen it.
+3. UPLOAD the 6 files above
+   Add file > Upload files > select all 6 > Commit changes.
 
-GOOD TO KNOW
-  - Past games are saved on your phone only.
-  - Anyone with the address can open the game, but nobody will find it unless you share it.
+4. WAIT
+   Actions tab > wait for the green tick, then about 10 minutes more.
+
+5. INSTALL
+   In Chrome open: https://afonsopintoleal46.github.io/wavelength/?v=3
+   Check the game loads, then Menu (three dots) > Install app.
+   The new icon (five coloured bars on blue) should appear on the home screen.
