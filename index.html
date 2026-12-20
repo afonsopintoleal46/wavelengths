@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wavelength"><script>(function(){function f(){if(navigator.standalone){var h=Math.max(innerHeight,screen.height>screen.width?screen.height:screen.width);document.documentElement.style.setProperty("--appH",h+"px")}}f();addEventListener("resize",f)})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wavelength"><script>(function(){function f(){var s=0;if(navigator.standalone){var H=Math.max(screen.height,screen.width);if(innerHeight<innerWidth)H=Math.min(screen.height,screen.width);s=Math.max(0,Math.min(80,H-innerHeight))}document.documentElement.style.setProperty("--strip",s+"px")}f();addEventListener("resize",f)})()</script>
 <meta name="theme-color" content="#123a4f">
 <title>Wavelength</title>
 <link rel="manifest" href="manifest.json?v=3">
@@ -39,7 +39,7 @@ h1,h2,h3,.rt{font-family:Righteous,system-ui,sans-serif;font-weight:400;margin:0
 #scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 18px 22px;overscroll-behavior:contain;scrollbar-width:none}
 #scroll::-webkit-scrollbar{display:none}
 #scroll{display:flex;flex-direction:column}#app{flex:1 0 auto;display:flex;flex-direction:column}#app>.turn{flex:1 0 auto}
-.tabbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);border-top:1px solid var(--line);padding:10px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);border-top:1px solid var(--line);padding:10px 6px calc(11px + env(safe-area-inset-bottom))}
 .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;min-height:50px;font:800 12px 'Nunito Sans';color:var(--mut)}
 .tabbar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button[aria-current=true]{color:var(--ink)}
@@ -163,7 +163,7 @@ input::placeholder{color:#8fb0bb}
 @media(max-height:700px){.dial{min-height:110px}.turn .note{font-size:13px;margin-top:6px}.step .big{font-size:24px}.ends{font-size:17px;margin-top:8px}.res{padding:10px 14px;margin-top:10px}.lr button{min-height:46px}.sc{padding:6px 12px}.sc b{font-size:20px}}
 @keyframes pop{from{transform:scale(.85)}}
 .popin{animation:pop .35s ease-out}
-@supports(-webkit-touch-callout:none){@media(max-width:619px),(max-height:699px){html,body{position:fixed;inset:0;height:var(--appH,100%);overflow:hidden;overscroll-behavior:none;padding:0;margin:0}.phone{position:fixed;inset:0;bottom:auto;width:auto;height:var(--appH,100%);min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}.bar{padding-top:calc(26px + env(safe-area-inset-top))}.tabbar{padding-bottom:min(20px,calc(6px + env(safe-area-inset-bottom)));box-shadow:none}}}</style>
+@supports(-webkit-touch-callout:none){@media(max-width:619px),(max-height:699px){html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding:0;margin:0;background:var(--deep)}.phone{position:fixed;inset:0;width:auto;height:auto;min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}.bar{padding-top:calc(26px + env(safe-area-inset-top))}.tabbar{padding-bottom:max(4px,calc(min(20px,calc(6px + env(safe-area-inset-bottom))) - var(--strip,0px)));box-shadow:none}}}}</style>
 <script>
 {
 /* ===== Wavelength · cards (EN / PT-PT): [enLeft, enRight, ptLeft, ptRight] ===== */
@@ -402,6 +402,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=ios4").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=ios5").catch(()=>{}));</script>
 </body>
 </html>

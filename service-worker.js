@@ -1,4 +1,4 @@
-const CACHE='wavelength-v7';
+const CACHE='wavelength-v8';
 const FILES=['./','apple-touch-icon.png','index.html','manifest.json','wavelength-icon-192.png','wavelength-icon-512.png','wavelength-icon-maskable.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
