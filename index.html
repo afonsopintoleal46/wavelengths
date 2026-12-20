@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var w=Math.min(screen.width,screen.height);if(w&&w<390)document.querySelector('meta[name=viewport]').setAttribute("content","width=390,viewport-fit=cover")})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wavelength">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var K="wl_size";function big(){try{return localStorage.getItem(K)==="big"}catch(e){return false}}function a(){var b=big(),s=Math.min(screen.width,screen.height)||390,w=s<390?390:s,m=document.querySelector("meta[name=viewport]");m.setAttribute("content",(!b&&s>=390)?"width=device-width,initial-scale=1,viewport-fit=cover":"width="+(b?Math.round(w/1.1):w)+",viewport-fit=cover")}window.__isBig=big;a();document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-size]");if(!t)return;try{localStorage.setItem(K,t.getAttribute("data-size")==="big"?"big":"n")}catch(_){}a();document.querySelectorAll("[data-size]").forEach(function(x){x.setAttribute("aria-pressed",String(x===t))})})})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Wavelength">
 <meta name="theme-color" content="#123a4f">
 <title>Wavelength</title>
 <link rel="manifest" href="manifest.json?v=3">
@@ -160,7 +160,7 @@ input::placeholder{color:#8fb0bb}
 .opt2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
 .opt2 b{font-weight:800}.opt2 small{display:block;color:var(--mut);font-weight:700;font-size:13px}
 .seg.sm{width:140px;flex:none}
-@media(max-height:700px){.dial{min-height:110px}.turn .note{font-size:13px;margin-top:6px}.step .big{font-size:24px}.ends{font-size:17px;margin-top:8px}.res{padding:10px 14px;margin-top:10px}.lr button{min-height:46px}.sc{padding:6px 12px}.sc b{font-size:20px}}
+@media(max-height:700px){.dial{min-height:110px}.turn .note{font-size:13px;margin-top:6px}.step .big{font-size:24px}.ends{font-size:17px;margin-top:8px}.res{padding:10px 14px;margin-top:10px}.lr button{min-height:46px}.sc{padding:6px 12px}.sc b{font-size:20px}}@media(max-height:640px){.dial{min-height:78px;margin-top:6px}.turn .note{font-size:12.5px;line-height:1.35;margin-top:4px}.step .big{font-size:22px}.ends{font-size:16px;margin-top:4px}.res{padding:8px 12px;margin-top:6px}.lr button{min-height:42px}.sticky{margin-top:8px}.sc{padding:5px 12px}.sc b{font-size:18px}}
 @keyframes pop{from{transform:scale(.85)}}
 .popin{animation:pop .35s ease-out}
 @supports(-webkit-touch-callout:none){@media(max-width:619px),(max-height:699px){html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding:0;margin:0;background:var(--deep)}.phone{position:fixed;inset:0;width:auto;height:auto;min-height:0;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}.bar{padding-top:calc(14px + env(safe-area-inset-top))}.tabbar{padding-bottom:max(4px,min(20px,calc(6px + env(safe-area-inset-bottom))));box-shadow:none}}}}</style>
@@ -320,7 +320,7 @@ function endView(){const e=S.ended;
  <p class="note" style="text-align:center">${e.turns} ${L('turns played','vezes jogadas')}</p>
  <div class="sticky"><button class="btn w" data-a="home">${L('Back to start','Voltar ao início')}</button></div>`}
 
-function settingsView(){return `<h2 class="h2">${L('Settings','Definições')}</h2><div class="box"><div class="opt2"><div><b>${L('Language','Idioma')}</b><small>${L('Screens and all cards','Ecrãs e todas as cartas')}</small></div><div class="seg sm"><button data-a="lang" data-v="en" aria-pressed="${S.lang==='en'}">EN</button><button data-a="lang" data-v="pt" aria-pressed="${S.lang==='pt'}">PT</button></div></div></div>
+function settingsView(){return `<h2 class="h2">${L('Settings','Definições')}</h2><div class="box"><div class="opt2"><div><b>${L('Language','Idioma')}</b><small>${L('Screens and all cards','Ecrãs e todas as cartas')}</small></div><div class="seg sm"><button data-a="lang" data-v="en" aria-pressed="${S.lang==='en'}">EN</button><button data-a="lang" data-v="pt" aria-pressed="${S.lang==='pt'}">PT</button></div></div><div class="opt2" style="border-top:1px solid var(--line)"><div><b>${L('Display size','Tamanho')}</b><small>${L('Everything 10% bigger','Tudo 10% maior')}</small></div><div class="seg sm" style="width:176px"><button data-size="n" aria-pressed="${!window.__isBig()}">${L('Normal','Normal')}</button><button data-size="big" aria-pressed="${window.__isBig()}">${L('Bigger','Maior')}</button></div></div></div>
  <div class="sticky"><button class="btn w" data-a="closeSet">${L('Done','Feito')}</button></div>`}
 
 function gamesView(){const list=H.slice().sort((a,b)=>b.started-a.started);const loc=S.lang==='pt'?'pt-PT':undefined;
@@ -402,6 +402,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=r2").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js?v=r3").catch(()=>{}));</script>
 </body>
 </html>
